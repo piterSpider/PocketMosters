@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Нексиз</title>
+    <!-- Подключение современного шрифта и базовой нормализации стилей -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f9f3e6 0%, #ffefd6 100%);
+            font-family: 'Inter', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+            color: #2d2418;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Основной контейнер с мягкой карточкой */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(255, 252, 245, 0.92);
+            backdrop-filter: blur(2px);
+            border-radius: 3rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 2rem 2rem 3rem;
+            transition: all 0.2s ease;
+        }
+
+        /* Стили заголовков с японским акцентом */
+        h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #e64b2e, #f5a623, #fcd34d);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 12px rgba(230, 75, 46, 0.15);
+            margin-bottom: 0.5rem;
+            display: inline-block;
+            border-bottom: 4px solid #ffb347;
+            padding-bottom: 6px;
+        }
+
+        /* Теплый акцентный элемент */
+        .subhead {
+            font-size: 1.3rem;
+            font-weight: 500;
+            background: #fff0e0;
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            color: #c2421a;
+            margin-top: 0.75rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-top: 1.8rem;
+            margin-bottom: 1rem;
+            color: #3e2a21;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60%;
+            height: 3px;
+            background: #ffb347;
+            border-radius: 3px;
+        }
+
+        h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2b211b;
+            background: #ffe6d0;
+            display: inline-block;
+            padding: 0.3rem 1.8rem;
+            border-radius: 100px;
+            margin: 1.5rem 0 1.2rem 0;
+            letter-spacing: -0.3px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Стили для параграфов, текста описания */
+        .intro-text {
+            background: #ffffffc9;
+            padding: 1rem 1.8rem;
+            border-radius: 2rem;
+            margin: 1.5rem 0 1rem;
+            font-size: 1.2rem;
+            line-height: 1.5;
+            font-weight: 450;
+            border-left: 8px solid #f97316;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        /* Сетка для карточек покемонов */
+        .pokemon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Карточка каждого покемона — элегантная, с эффектом при наведении */
+        .pokemon-card {
+            background: #ffffff;
+            border-radius: 2rem;
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 12px 20px -10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            text-align: center;
+            backdrop-filter: blur(0px);
+            border: 1px solid rgba(255, 205, 158, 0.5);
+        }
+
+        .pokemon-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 28px 32px -12px rgba(0, 0, 0, 0.25);
+            border-color: #ffbc6e;
+            background: #fffcf7;
+        }
+
+        /* зона изображения */
+        .card-img {
+            background: linear-gradient(145deg, #ffeedd, #ffe2c4);
+            padding: 1.5rem 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 210px;
+        }
+
+        .pokemon-card img {
+            max-width: 85%;
+            height: auto;
+            max-height: 170px;
+            object-fit: contain;
+            filter: drop-shadow(4px 8px 14px rgba(0, 0, 0, 0.2));
+            transition: transform 0.3s ease;
+        }
+
+        .pokemon-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .pokemon-name {
+            font-size: 1.85rem;
+            font-weight: 700;
+            padding: 1rem 0.75rem 1.2rem;
+            background: #ffffff;
+            color: #dc5f2c;
+            letter-spacing: -0.3px;
+            border-top: 2px solid #ffd8b5;
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+        }
+
+        /* специальный блок для центрального изображения «ネクシズ» */
+        .hero-section {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            margin: 2rem 0 0.5rem;
+            background: #fff7ef;
+            border-radius: 2rem;
+            padding: 1rem 1.8rem 1rem 2rem;
+        }
+
+        .hero-text {
+            flex: 2;
+        }
+
+        .hero-avatar {
+            flex: 1;
+            text-align: center;
+            min-width: 140px;
+        }
+
+        .hero-avatar img {
+            max-width: 130px;
+            border-radius: 50%;
+            border: 4px solid #ffbb77;
+            box-shadow: 0 15px 25px -10px rgba(0, 0, 0, 0.2);
+            background: #fff0e0;
+            padding: 5px;
+            transition: transform 0.2s;
+        }
+
+        .hero-avatar img:hover {
+            transform: rotate(3deg) scale(1.02);
+        }
+
+        /* приятная типографика для цитаты */
+        .pizza-quote {
+            background: #fff1e4;
+            border-radius: 2rem;
+            padding: 1rem 2rem;
+            display: inline-block;
+            margin-top: 0.5rem;
+            font-weight: 500;
+            font-size: 1.25rem;
+            color: #b45a2b;
+            box-shadow: inset 0 1px 3px #0001, 0 2px 4px #ffd2aa;
+        }
+
+        /* подвал */
+        .footer-note {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.85rem;
+            color: #a77c54;
+            border-top: 2px dashed #ffcf9a;
+            padding-top: 1.8rem;
+            font-weight: 400;
+        }
+
+        /* адаптивность */
+        @media (max-width: 780px) {
+            body {
+                padding: 1rem;
+            }
+            .container {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 2.8rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+            .pokemon-grid {
+                gap: 1.2rem;
+            }
+            .hero-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            .pokemon-name {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* мелкие улучшения: скругления для img без атрибута alt, но добавим alt красиво */
+        img {
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* акцент для ссылок */
+        a {
+            text-decoration: none;
+        }
+
+        /* эмоция */
+        .badge {
+            background: #ffb34730;
+            border-radius: 30px;
+            padding: 0.1rem 0.5rem;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    
+    <!-- Шапка с главным заголовком и изображением аватара (ネクシズ) -->
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div>
+            <h1>Нексиз</h1>
+            <div class="pizza-quote">🍕 Привет, Я Нексиз и я хочу пиццы 🍕</div>
+        </div>
+        <div class="badge" style="background:#fee3c0; padding:6px 16px; border-radius: 40px;">
+            ⚡ Покемон Мастер
+        </div>
+    </div>
+
+    <!-- Герой с изображением и фразой про игры -->
+    <div class="hero-section">
+        <div class="hero-text">
+            <h2>Приключение с покемонами</h2>
+            <div class="intro-text">
+                🎮 Недавно (да, примерно полгода назад) я подсел на карманных монстров, вернее, на серию игр про Покемонов.<br>
+                ✨ Мой путь в качестве тренера был захватывающим, и я познакомился со множеством замечательных людей.<br>
+                💥 Ниже представлены мои любимые покемоны. С каждым из них у меня связаны особые воспоминания！
+            </div>
+        </div>
+        <div class="hero-avatar">
+            <!-- основное изображение Nexuz из оригинального файла (images (2).jfif) -->
+            <img src="photo_7_2026-05-16_14-25-50.jpg" alt="ネクシズのアバター" onerror="this.src='https://placehold.co/300x300?text=ネクシズ'; this.onerror=null;">
+        </div>
+    </div>
+
+    <!-- Заголовок для списка любимых покемонов -->
+    <div style="text-align: center; margin-top: 1rem;">
+        <h3>✨ Список моих любимых покемонов ✨</h3>
+    </div>
+
+    <!-- Сетка карточек покемонов. Использую имена и картинки как в исходном коде -->
+    <div class="pokemon-grid">
+        <!-- Эйсバーン (エースバーン) -->
+        <div class="pokemon-card">
+            <div class="card-img">
+                <img src="Без названия (4).jfif" alt="エースバーン - Cinderace" onerror="this.src='https://placehold.co/280x200?text=エースバーン';">
+            </div>
+            <div class="pokemon-name">🔥 Синдерейс</div>
+        </div>
+        
+        <!-- マスカーニャ (Meowscarada) -->
+        <div class="pokemon-card">
+            <div class="card-img">
+                <img src="Без названия (1).jfif" alt="マスカーニャ - Meowscarada" onerror="this.src='https://placehold.co/280x200?text=マスカーニャ';">
+            </div>
+            <div class="pokemon-name">🌿 Мяускарада</div>
+        </div>
+        
+        <!-- ゼラオラ (Zeraora) -->
+        <div class="pokemon-card">
+            <div class="card-img">
+                <img src="Без названия (2).jfif" alt="ゼラオラ - Zeraora" onerror="this.src='https://placehold.co/280x200?text=ゼラオラ';">
+            </div>
+            <div class="pokemon-name">🥋 Лукарио</div>
+        </div>
+        
+        <!-- ルカリオ (Lucario) -->
+        <div class="pokemon-card">
+            <div class="card-img">
+                <img src="Без названия (3).jfif" alt="ルカリオ - Lucario" onerror="this.src='https://placehold.co/280x200?text=ルカリオ';">
+            </div>
+            <div class="pokemon-name">⚡Зераора</div>
+        </div>
+        
+        <!-- イーブイ (Eevee) -->
+        <div class="pokemon-card">
+            <div class="card-img">
+                <img src="Без названия (5).jfif" alt="イーブイ - Eevee" onerror="this.src='https://placehold.co/280x200?text=イーブイ';">
+            </div>
+            <div class="pokemon-name">🍂 Иви</div>
+        </div>
+        
+        <!-- マニューラ (Weavile) -->
+        <div class="pokemon-card">
+            <div class="card-img">
+                <img src="Без названия (6).jfif" alt="マニューラ - Weavile" onerror="this.src='https://placehold.co/280x200?text=マニューラ';">
+            </div>
+            <div class="pokemon-name">❄️ Вивайл</div>
+        </div>
+    </div>
+
+    <!-- Дополнительный блок с фактами или пожеланиями (для атмосферы) -->
+    <div style="margin-top: 2.5rem; background: linear-gradient(120deg, #fff2e4, #fff9f0); border-radius: 2rem; padding: 1.4rem 2rem;">
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;">
+            <div>
+                <span style="font-size: 2rem;">🎴</span>
+                <span style="font-weight: 600; font-size: 1.2rem;"> Информация о тренере</span>
+                <p style="margin-top: 8px; max-width: 500px;">⭐ Любимые типы: Огонь, Тьма, Электричество <br>
+                🎵 Я постоянно лечусь в Покемон-центре! Моя цель — подружиться со всеми покемонами.</p>
+            </div>。
+            <div style="font-size: 2.2rem; opacity: 0.7;">
+                🍕✨⚡
+            </div>
+        </div>
+    </div>
+
+    <!-- Подпись с авторскими правами и легендой о картинках (placeholder) -->
+    <div class="footer-note">
+        🌟 Коллекция покемонов Нексиза 🌟 <br>
+        Если вы не можете найти изображение, пожалуйста, представьте себе покемона. 🧡<br>
+        © Нексиз 2026 | Покемон Энтузиаст
+    </div>
+</div>
+
+<!-- Небольшой скрипт для улучшения отказоустойчивости картинок + лёгкая анимация -->
+<script>
+    (function() {
+        // Этот скрипт автоматически заменяет отсутствующие картинки на placeholder-стиль, 
+        // но дополнительно если все же изображения не загрузились — красивое сообщение.
+        const images = document.querySelectorAll('img');
+        images.forEach(img => {
+            img.addEventListener('error', function(e) {
+                // Чтобы не зациклить, если уже стоит fallback, но мы используем onerror в атрибутах
+                if (!img.hasAttribute('data-fallback-set')) {
+                    img.setAttribute('data-fallback-set', 'true');
+                    // получаем имя покемона или контекст из родителя (или alt)
+                    let pokemonName = img.alt;
+                    if (pokemonName && !pokemonName.includes('ネクシズ')) {
+                        // замена на симпатичный плейсхолдер с именем
+                        const svgPlaceholder = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23FFE0B5'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='22' fill='%23b95f2a' font-family='monospace'%3E${encodeURIComponent(pokemonName.split(' ')[0])}%3C/text%3E%3C/svg%3E`;
+                        img.src = svgPlaceholder;
+                    } else if (img.alt === 'ネクシズのアバター' || img.src.includes('images (2)')) {
+                        img.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"%3E%3Ccircle cx="100" cy="100" r="90" fill="%23fbd598"/%3E%3Ctext x="100" y="110" font-size="36" text-anchor="middle" fill="%23b64926" font-family="sans-serif"%3E✨ネクシズ%3C/text%3E%3C/svg%3E';
+                    } else {
+                        // универсальный покебол-стиль
+                        img.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"%3E%3Ccircle cx="50" cy="50" r="45" fill="%23ee6b2f" stroke="%23fff" stroke-width="3"/%3E%3Ccircle cx="50" cy="50" r="12" fill="%23fff"/%3E%3Cpath d="M50 5 L50 95" stroke="%23fff" stroke-width="4"/%3E%3C/svg%3E';
+                    }
+                }
+            });
+            // Также если картинка уже загружена и битая - вызовется выше, но для чистоты.
+            if (img.complete && img.naturalWidth === 0) {
+                img.dispatchEvent(new Event('error'));
+            }
+        });
+        
+        // Добавляем легкую анимацию появления карточек
+        const cards = document.querySelectorAll('.pokemon-card');
+        cards.forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+            setTimeout(() => {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, index * 80);
+        });
+    })();
+</script>
+
+</body>
+</html>
